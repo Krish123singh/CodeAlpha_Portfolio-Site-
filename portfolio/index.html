@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KRISH SINGH | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="progress"></div>
+  <header class="nav">
+    <a href="#home" class="logo">KRISH SINGH</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <h1>Hi, I’m KRISH SINGH. I <span id="typed">build websites.</span></h1>
+      <p>Computer science student who likes clean, fast and friendly web pages.</p>
+      <a class="btn" href="#projects">See my projects</a>
+    </section>
+
+    <section id="about" class="reveal">
+      <h2>About</h2>
+      <p>Write 3–4 lines about yourself: what you study, what you enjoy building, and what kind of role or internship you want.</p>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git and GitHub</li><li>Responsive design</li><li>VS Code</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <div class="filters">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="js" aria-pressed="false">JavaScript</button>
+        <button type="button" data-filter="api" aria-pressed="false">APIs</button>
+        <button type="button" data-filter="css" aria-pressed="false">CSS</button>
+      </div>
+      <div class="projects">
+        <button type="button" class="project" data-tags="js" data-more="Describe the features, the hardest problem and what you learned." data-link="https://github.com/your-username/todo-app">
+          <h3>To-do app</h3>
+          <p>Add, complete and delete tasks.</p>
+        </button>
+        <button type="button" class="project" data-tags="js api" data-more="Name the API you used and how you handle errors." data-link="https://github.com/your-username/weather-app">
+          <h3>Weather dashboard</h3>
+          <p>A city’s forecast from a public API.</p>
+        </button>
+        <button type="button" class="project" data-tags="css" data-more="Built with HTML, CSS and JavaScript." data-link="https://github.com/your-username/portfolio">
+          <h3>This portfolio</h3>
+          <p>A responsive personal site.</p>
+        </button>
+      </div>
+    </section>
+
+    <section id="resume" class="reveal">
+      <h2>Resume</h2>
+      <h3>B.Tech in Computer Science</h3>
+      <p>Your College, 2024–2028</p>
+      <h3>Web development intern</h3>
+      <p>Company name, month and year. One line on what you did.</p>
+      <a class="btn" href="resume.pdf" download>Download resume</a>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2>Contact</h2>
+      <p>Have a project or an opening? Write to me.</p>
+      <form id="form">
+        <label>Your name <input name="name" required></label>
+        <label>Message <textarea name="message" rows="4" maxlength="500" required></textarea></label>
+        <small id="count">0 / 500</small>
+        <button class="btn">Open in email app</button>
+      </form>
+      <p class="links">
+        <a href="https://github.com/krish12345-hub">GitHub</a>
+        <a href="https://linkedin.com/in/your-username">LinkedIn</a>
+      </p>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <h3></h3>
+    <p></p>
+    <a class="btn" target="_blank" rel="noopener">View code</a>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <footer>© <span id="year"></span> KRISH SINGH</footer>
+  <script src="script.js"></script>
+</body>
+</html>

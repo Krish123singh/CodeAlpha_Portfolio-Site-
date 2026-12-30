@@ -1,0 +1,76 @@
+:root {
+  --bg: #f5f7ff;
+  --text: #171c3a;
+  --blue: #2438d6;
+  --yellow: #ffc83d;
+  --card: #ffffff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11152d; --text: #e9ecff; --card: #1b2145; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font: 1.1rem/1.6 "Bricolage Grotesque", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+.nav { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1rem 6vw; background: var(--blue); color: #fff; }
+.logo { font-weight: 800; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+nav a { text-decoration: none; border-bottom: 2px solid transparent; transition: border-color .2s; }
+nav a:hover, nav a.active { border-color: var(--yellow); }
+
+section { max-width: 62rem; margin: 0 auto; padding: 4.5rem 6vw; }
+.hero { max-width: none; background: var(--blue); color: #fff; padding-block: 6rem; }
+h1 { font-size: clamp(2.6rem, 8vw, 6rem); line-height: 1; font-weight: 800; max-width: 14ch; }
+h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+h3 { margin-top: 1rem; }
+section p { max-width: 60ch; }
+.hero p { margin-top: 1.5rem; }
+
+.btn { display: inline-block; margin-top: 1.5rem; padding: .7rem 1.4rem; background: var(--yellow); color: #171c3a; border-radius: 6px; font-weight: 600; text-decoration: none; transition: transform .2s; }
+.btn:hover { transform: translateY(-3px); }
+
+.skills { list-style: none; display: flex; flex-wrap: wrap; gap: .8rem; }
+.skills li { padding: .4rem 1rem; border: 2px solid var(--blue); border-radius: 99px; transition: .2s; }
+.skills li:hover { background: var(--blue); color: #fff; }
+
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.2rem; }
+.project { padding: 1.5rem; background: var(--card); border-top: 8px solid var(--blue); text-decoration: none; transition: transform .25s, border-color .25s; }
+.project:hover { transform: translateY(-6px); border-color: var(--yellow); }
+.project h3 { margin: 0 0 .5rem; }
+
+.links { display: flex; gap: 1.5rem; margin-top: 1.5rem; }
+footer { text-align: center; padding: 2rem; }
+
+.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .6s; }
+.js .reveal.show { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Theme switch overrides the system setting */
+:root[data-theme="light"] { --bg: #f5f7ff; --text: #171c3a; --card: #fff; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #11152d; --text: #e9ecff; --card: #1b2145; color-scheme: dark; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+#progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--yellow); z-index: 20; }
+#theme { background: none; color: #fff; border: 1px solid #fff; border-radius: 99px; padding: 0 .9rem; }
+.hero { position: relative; overflow: hidden; }
+.hero > :not(canvas) { position: relative; }
+#dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+#typed { display: block; min-height: 2em; color: var(--yellow); }
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.5rem; }
+.filters button { padding: .3rem 1rem; border: 2px solid var(--blue); border-radius: 99px; background: none; color: var(--text); }
+.filters button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.project { border-width: 8px 0 0; border-top-style: solid; color: var(--text); text-align: left; }
+.project[hidden] { display: none; }
+#form { display: grid; gap: .8rem; max-width: 30rem; }
+input, textarea { display: block; width: 100%; padding: .6rem; background: var(--card); color: var(--text); border: 2px solid var(--blue); border-radius: 6px; }
+#form .btn { border: 0; justify-self: start; margin: 0; }
+dialog { margin: auto; width: min(90vw, 28rem); padding: 1.5rem; background: var(--card); color: var(--text); border: 0; border-top: 8px solid var(--yellow); }
+dialog::backdrop { background: rgb(10 14 40 / .7); }
+dialog form { margin-top: 1rem; }
